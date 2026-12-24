@@ -1,0 +1,5 @@
+<div class="row g-3 mb-4">
+  {% for label, jumlah in statistik.items() %}
+  <div class="col-6 col-md"><div class="card stat p-3 h-100"><span>{{ label }}</span><strong class="fs-2">{{ jumlah }}</strong></div></div>
+  {% endfor %}
+</div>

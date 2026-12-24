@@ -1,0 +1,15 @@
+{% extends 'layouts/base.html' %}{% block judul %}Detail Pengaduan{% endblock %}
+{% block isi %}
+{% include 'layouts/_detail.html' %}
+<form method="post" class="card p-3 mb-3">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <label class="form-label">Status<select name="status" class="form-select">{% for s in STATUS %}<option {{ 'selected' if p.status == s }}>{{ s }}</option>{% endfor %}</select></label>
+  <label class="form-label">Tanggapan<textarea name="tanggapan" class="form-control" rows="4" maxlength="2000">{{ p.tanggapan_admin or '' }}</textarea></label>
+  <button class="btn btn-primary">Simpan Perubahan</button>
+</form>
+<form method="post" action="{{ url_for('hapus_pengaduan', id=p.id) }}" data-konfirmasi="Hapus pengaduan ini?">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <a href="{{ url_for('pengaduan') }}" class="btn btn-outline-primary">Kembali</a>
+  <button class="btn btn-outline-danger">Hapus Pengaduan</button>
+</form>
+{% endblock %}

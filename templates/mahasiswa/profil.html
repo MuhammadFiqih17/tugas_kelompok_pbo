@@ -1,0 +1,12 @@
+{% extends 'layouts/base.html' %}{% block judul %}Profil{% endblock %}
+{% block isi %}
+<h1 class="h4 mb-3">Profil</h1>
+<form method="post" class="card p-4 lebar">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <p>NIM: {{ g.user.nim }}<br>Email: {{ g.user.email }}</p>
+  <label class="form-label">Nama<input name="nama" class="form-control" value="{{ g.user.nama }}" minlength="3" maxlength="100" required></label>
+  <label class="form-label">Password lama<input type="password" name="lama" class="form-control"></label>
+  <label class="form-label">Password baru (kosongkan jika tidak diganti)<input type="password" name="baru" class="form-control" minlength="8"></label>
+  <button class="btn btn-primary">Simpan Profil</button>
+</form>
+{% endblock %}

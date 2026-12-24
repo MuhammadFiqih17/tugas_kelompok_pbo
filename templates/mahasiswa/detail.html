@@ -1,0 +1,5 @@
+{% extends 'layouts/base.html' %}{% block judul %}Detail Pengaduan{% endblock %}
+{% block isi %}
+{% include 'layouts/_detail.html' %}
+<a href="{{ url_for('pengaduan') }}" class="btn btn-outline-primary">Kembali</a>
+{% endblock %}

@@ -1,0 +1,6 @@
+<form class="row g-2 mb-3">
+  <div class="col-sm"><input name="cari" class="form-control" placeholder="Cari judul atau nama" value="{{ request.args.get('cari','') }}"></div>
+  <div class="col-sm-3"><select name="status" class="form-select"><option value="">Semua status</option>
+    {% for s in STATUS %}<option {{ 'selected' if request.args.get('status') == s }}>{{ s }}</option>{% endfor %}</select></div>
+  <div class="col-sm-auto"><button class="btn btn-primary w-100">Cari</button></div>
+</form>

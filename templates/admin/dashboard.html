@@ -1,0 +1,7 @@
+{% extends 'layouts/base.html' %}{% block judul %}Dashboard Admin{% endblock %}
+{% block isi %}
+<h1 class="h4 mb-3">Dashboard Admin</h1>
+{% include 'layouts/_statistik.html' %}
+<h2 class="h5">Pengaduan terbaru</h2>
+{% include 'layouts/_tabel.html' %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'layouts/base.html' %}{% block judul %}Data Mahasiswa{% endblock %}
+{% block isi %}
+<h1 class="h4 mb-3">Data Mahasiswa</h1>
+<div class="card table-responsive"><table class="table align-middle mb-0">
+  <thead><tr><th>Nama</th><th>NIM</th><th>Email</th><th>Aksi</th></tr></thead>
+  <tbody>{% for m in data %}
+    <tr><td>{{ m.nama }}</td><td>{{ m.nim }}</td><td>{{ m.email }}</td>
+    <td><form method="post" action="{{ url_for('hapus_mahasiswa', id=m.id) }}" data-konfirmasi="Hapus mahasiswa beserta semua pengaduannya?" class="d-flex gap-2">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <a class="btn btn-sm btn-outline-primary" href="{{ url_for('edit_mahasiswa', id=m.id) }}">Edit</a>
+      <button class="btn btn-sm btn-outline-danger">Hapus</button></form></td></tr>
+  {% else %}<tr><td colspan="4" class="text-center text-muted">Belum ada mahasiswa.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

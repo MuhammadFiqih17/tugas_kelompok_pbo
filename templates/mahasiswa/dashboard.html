@@ -1,0 +1,8 @@
+{% extends 'layouts/base.html' %}{% block judul %}Dashboard{% endblock %}
+{% block isi %}
+<h1 class="h4">Halo, {{ g.user.nama }}</h1>
+<a class="btn btn-primary mb-3" href="{{ url_for('buat') }}">Buat Pengaduan</a>
+{% include 'layouts/_statistik.html' %}
+<h2 class="h5">Pengaduan terbaru</h2>
+{% include 'layouts/_tabel.html' %}
+{% endblock %}

@@ -1,0 +1,19 @@
+:root { --biru: #1554c0; }
+body { background: #f3f7fd; }
+.bg-primary, .btn-primary, .nav-pills .nav-link.active { background-color: var(--biru) !important; }
+.sidebar { background: #fff; }
+@media (min-width: 992px) {
+  .sidebar { width: 230px; flex-shrink: 0; min-height: calc(100vh - 56px); border-right: 1px solid #dbe5f5; }
+  .sidebar .offcanvas-body { display: flex !important; }
+}
+main { min-width: 0; }
+.card { border-color: #dbe5f5; }
+.stat { border-top: 4px solid var(--biru); }
+.kotak { max-width: 420px; }
+.lebar { max-width: 700px; }
+.bukti { max-height: 360px; align-self: flex-start; }
+.teks { white-space: pre-line; overflow-wrap: anywhere; }
+.status-Menunggu { background: #ffc107; color: #222; }
+.status-Diproses { background: #0d6efd; }
+.status-Selesai  { background: #198754; }
+.status-Ditolak  { background: #dc3545; }

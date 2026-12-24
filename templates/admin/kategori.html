@@ -1,0 +1,19 @@
+{% extends 'layouts/base.html' %}{% block judul %}Kelola Kategori{% endblock %}
+{% block isi %}
+<h1 class="h4 mb-3">Kelola Kategori</h1>
+{% for k in data + [{'id':'','nama_kategori':'','deskripsi':''}] %}
+<div class="card p-3 mb-2">
+  {% if not k.id %}<h2 class="h6">Tambah kategori</h2>{% endif %}
+  <form method="post" class="row g-2">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ k.id }}">
+    <div class="col-md-4"><input name="nama" class="form-control" aria-label="Nama kategori" placeholder="Nama kategori" value="{{ k.nama_kategori }}" minlength="3" maxlength="100" required></div>
+    <div class="col-md"><input name="deskripsi" class="form-control" aria-label="Deskripsi" placeholder="Deskripsi" value="{{ k.deskripsi or '' }}" maxlength="255"></div>
+    <div class="col-auto"><button class="btn btn-primary">{{ 'Simpan' if k.id else 'Tambah' }}</button></div>
+  </form>
+  {% if k.id %}
+  <form method="post" action="{{ url_for('hapus_kategori', id=k.id) }}" data-konfirmasi="Hapus kategori ini?" class="mt-2">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-danger">Hapus</button>
+  </form>{% endif %}
+</div>
+{% endfor %}
+{% endblock %}

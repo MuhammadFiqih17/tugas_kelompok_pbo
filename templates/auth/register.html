@@ -1,0 +1,14 @@
+{% extends 'layouts/base.html' %}{% block judul %}Registrasi{% endblock %}
+{% block isi %}
+<form method="post" class="card p-4 mx-auto kotak">
+  <h1 class="h4 mb-3">Registrasi Mahasiswa</h1>
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <label class="form-label">Nama<input name="nama" class="form-control" value="{{ request.form.nama }}" minlength="3" maxlength="100" required></label>
+  <label class="form-label">NIM<input name="nim" class="form-control" value="{{ request.form.nim }}" pattern="[0-9]{5,20}" inputmode="numeric" required></label>
+  <label class="form-label">Email<input type="email" name="email" class="form-control" value="{{ request.form.email }}" maxlength="120" required></label>
+  <label class="form-label">Password<input type="password" name="password" class="form-control" minlength="8" required></label>
+  <label class="form-label">Konfirmasi password<input type="password" name="konfirmasi" class="form-control" minlength="8" required></label>
+  <button class="btn btn-primary">Daftar</button>
+  <p class="mt-3 mb-0">Sudah punya akun? <a href="{{ url_for('login') }}">Login</a></p>
+</form>
+{% endblock %}
