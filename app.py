@@ -74,8 +74,8 @@ def isian(nama):
 def cek_identitas(nama, nim, email):
     if not 3 <= len(nama) <= 100:
         return "Nama harus 3-100 karakter."
-    if not re.fullmatch(r"[0-9]{5,20}", nim):
-        return "NIM harus 5-20 digit angka."
+    if not re.fullmatch(r"[A-Za-z0-9]{5,20}", nim):
+        return "NIM harus 5-20 karakter, hanya huruf dan angka."
     if len(email) > 120 or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
         return "Format email tidak valid."
 
